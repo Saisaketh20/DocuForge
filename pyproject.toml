@@ -1,0 +1,37 @@
+[project]
+name = "docuforge"
+version = "0.1.0"
+description = "Turns PDF, DOCX and HTML documents into reusable templates and fills them with data."
+requires-python = ">=3.12,<3.13"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
+dependencies = [
+    "pydantic>=2.14.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[build-system]
+requires = ["uv_build>=0.10.8,<0.11"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "E",   # style errors
+    "F",   # unused imports, undefined names
+    "I",   # import order
+    "B",   # likely bugs
+    "UP",  # outdated Python syntax
+    "ANN", # missing type hints
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--strict-markers", "--strict-config"]

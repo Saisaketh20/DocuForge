@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+dist/
+*.egg-info/
+
+# Secrets and local settings
+.env
+.claude/settings.local.json
+
+# Uploaded and generated files
+/data/
+/output/
+
+# Installers and system files
+*.vsix
+Thumbs.db

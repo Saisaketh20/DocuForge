@@ -1,0 +1,2 @@
+# Same line endings on Windows and in Linux CI. Git leaves binary files alone.
+* text=auto eol=lf
