@@ -169,14 +169,54 @@ This is one paragraph of a payment reminder after field detection:
 | --- | --- |
 | Heading | `text` plus `level` 1 to 6 |
 | Paragraph | `text`, `marks` for bold, italic and underline, `placeholders` |
-| List | Ordered or not, with items that each have an id and text |
-| Table | Rows of cells. Each cell has an id such as `b7.r2.c1` and holds text like a paragraph |
-| Repeating rows | `repeat` on a table names a list field and the row to copy, for example `invoices` |
+| List | Items that each have an id, text, a nesting `level` and an `ordered` flag, because a numbered list can contain bullets. `start` is the first number, so a continued list keeps its numbering |
+| Table | Rows of cells. Each cell has an id such as `b7.r2.c1` and holds text like a paragraph. `colspan` and `rowspan` describe merged cells, and the cells must fill a rectangle |
+| Repeating rows | `repeat` on a table names a list field and the row to copy, for example `invoices`. The list field defines its own inner fields, usable only in that row. The row cannot be part of a vertical merge |
 | Image | Storage key, width and alt text. Image bytes stay out of the JSON |
 | Page break | A marker with no text |
+| Field | A name unique in the whole document, inner fields included, plus type, required and sample |
 | Style | A short allowed list: alignment, font size, colour, spacing. No free-form CSS |
 
 This is called stand-off annotation: formatting and placeholders sit beside the text instead of inside it. Replacing a placeholder only needs its two numbers, and the text can always be compared with the original.
+
+### What a parser returns
+
+Every parser takes the bytes of a file and returns a `ParseResult` with three parts:
+
+- **Document:** the raw IR, before normalization.
+- **Images:** image bytes by storage key. The parser does not save them, so it needs no storage.
+- **Warnings:** a code and a count for content the IR cannot hold, such as text boxes or footnotes. They never contain document text.
+
+Text the reader of the original could not see is not imported: tracked deletions, and hidden text, which is also reported as a warning.
+
+The IR is simpler than Word, so the DOCX parser follows these rules:
+
+- An image goes before or after its paragraph and never splits it. Only PNG, JPEG and GIF are kept, recognised by their first bytes. Linked images are never downloaded.
+- The first header and the first footer with content are kept. Different ones for other pages are reported.
+- List numbers are counted the way Word counts them, so an interrupted list keeps its numbers. Styles such as (a) or 1.1, and automatic numbers on headings, are reported.
+- A cell holds text only. Lists and tables inside a cell become lines of text and are reported.
+- Page numbers are kept as the fixed text last shown, and are reported.
+
+The HTML parser follows these rules:
+
+- Unknown tags are searched for text, never skipped. Scripts, comments and the page head are not content.
+- Only `style` attributes are read, and only a few properties with strict patterns. Style sheets are not read, and are reported. So text hidden by a style sheet is not recognised as hidden.
+- Only images inside the page (`data:` URLs) are kept. Nothing is downloaded.
+- A table with a single cell is a frame, so its content is read as normal blocks.
+- Uneven tables are fitted to a grid the way browsers do it.
+- `<header>` and `<footer>` stay in the body, because in HTML they do not repeat on every page.
+
+Limits for both formats: 100 columns and 100,000 cells per table. HTML also has limits of 50,000 tags and 100 nested levels. Strikethrough, superscript and subscript become plain text and are reported.
+
+### Normalization
+
+The normalizer runs once, between parsing and field detection. After it, only a user's own edit may change the text, so all fidelity checks compare against normalized text.
+
+- Runs of spaces, tabs and non-breaking spaces become one space. Line breaks stay.
+- Control characters, zero-width spaces and soft hyphens are removed. Zero-width joiners stay, because Indian scripts and emoji need them.
+- Marks move with their text, and touching marks of the same kind are joined.
+- Empty paragraphs are dropped. Empty list items and table cells stay, so numbering and table shape do not change.
+- Final ids are assigned in reading order: header, body, footer.
 
 ### Why not ask the LLM for HTML?
 
@@ -295,7 +335,7 @@ docuforge/
       normalize.py        clean and number blocks
       validate.py         meaning and fidelity checks
       fill.py             data + template -> filled IR
-    parsers/              base.py, docx.py, html.py, pdf.py
+    parsers/              base.py, common.py, docx/, html/, pdf.py
     renderers/            base.py, html.py, pdf.py, docx.py, page.html.j2
     llm/
       base.py             LLMProvider interface
@@ -528,7 +568,7 @@ The full project can be built and demonstrated for free on one laptop. OpenAI is
 | UI | Pages served by FastAPI, small JavaScript | Field editing and preview need control. No second service | Streamlit: quicker to start, awkward for an editor |
 | PDF reading | PyMuPDF | Fast, gives fonts and positions, finds tables | pdfplumber: MIT licence, slower |
 | DOCX | python-docx | Reads and writes Word files directly | Pandoc: extra program, less control |
-| HTML reading | BeautifulSoup | Copes with broken HTML | lxml alone: stricter |
+| HTML reading | BeautifulSoup with the lxml engine | Repairs missing closing tags like a browser, and was the fastest engine tested | lxml alone: stricter |
 | PDF writing | HTML through WeasyPrint | One HTML renderer serves both preview and PDF | Headless Chrome: heavier |
 | Database | PostgreSQL | Relations and JSONB in one place | MongoDB: loses the relations |
 | Jobs | Redis and RQ | Small, active, each job runs in its own process | Celery: more features and more setup |
@@ -582,9 +622,9 @@ The build has 4 milestones in 8 steps. The next step starts only after the “do
 
 | Step | Build | Done when |
 | --- | --- | --- |
-| 1.1 | Project setup, CI, IR models, DOCX and HTML parsers | Sample files become valid IR and tests pass on GitHub |
+| 1.1 | Project setup, CI, IR models, normalizer, DOCX and HTML parsers | Sample files become valid IR and tests pass on GitHub |
 | 1.2 | HTML, PDF and DOCX renderers, fill engine | DOCX to IR to PDF works with no text lost and no LLM |
-| 2.1 | PDF parser, `LLMProvider`, Ollama, field detection | Fields are detected in a real letter from the command line |
+| 2.1 | PDF parser with broken-line merging, `LLMProvider`, Ollama, field detection | Fields are detected in a real letter from the command line |
 | 2.2 | Validator, retries, chunking, first 5 golden documents | Bad LLM answers are caught and the first scores are recorded |
 | 3.1 | FastAPI, PostgreSQL, storage, Redis, worker, Compose for development | An upload returns a job id and ends as a saved template |
 | 3.2 | Prompt to template, editor, preview, versions | A user can create, edit, preview and restore a template |
