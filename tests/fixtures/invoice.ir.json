@@ -1,0 +1,462 @@
+{
+  "ir_version": 1,
+  "header": [],
+  "body": [
+    {
+      "id": "b1",
+      "text": "Tax Invoice",
+      "style": {
+        "align": "center",
+        "font_size_pt": null,
+        "color": "#222222",
+        "space_before_pt": null,
+        "space_after_pt": null
+      },
+      "marks": [],
+      "placeholders": [],
+      "type": "heading",
+      "level": 1
+    },
+    {
+      "id": "b2",
+      "text": "Invoice number: INV-2027-014\nDate: 15 January 2027",
+      "style": {
+        "align": null,
+        "font_size_pt": null,
+        "color": "#222222",
+        "space_before_pt": null,
+        "space_after_pt": null
+      },
+      "marks": [
+        {
+          "start": 16,
+          "end": 28,
+          "kind": "bold"
+        }
+      ],
+      "placeholders": [],
+      "type": "paragraph"
+    },
+    {
+      "id": "b3",
+      "text": "Bill to:\nMeera Traders\n8 Placeholder Lane, Chennai 600001",
+      "style": {
+        "align": null,
+        "font_size_pt": null,
+        "color": "#222222",
+        "space_before_pt": null,
+        "space_after_pt": null
+      },
+      "marks": [],
+      "placeholders": [],
+      "type": "paragraph"
+    },
+    {
+      "id": "b4",
+      "type": "table",
+      "rows": [
+        [
+          {
+            "id": "b4.r1.c1",
+            "text": "Item",
+            "style": {
+              "align": null,
+              "font_size_pt": null,
+              "color": "#222222",
+              "space_before_pt": null,
+              "space_after_pt": null
+            },
+            "marks": [
+              {
+                "start": 0,
+                "end": 4,
+                "kind": "bold"
+              }
+            ],
+            "placeholders": [],
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "id": "b4.r1.c2",
+            "text": "Quantity",
+            "style": {
+              "align": null,
+              "font_size_pt": null,
+              "color": "#222222",
+              "space_before_pt": null,
+              "space_after_pt": null
+            },
+            "marks": [
+              {
+                "start": 0,
+                "end": 8,
+                "kind": "bold"
+              }
+            ],
+            "placeholders": [],
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "id": "b4.r1.c3",
+            "text": "Price",
+            "style": {
+              "align": null,
+              "font_size_pt": null,
+              "color": "#222222",
+              "space_before_pt": null,
+              "space_after_pt": null
+            },
+            "marks": [
+              {
+                "start": 0,
+                "end": 5,
+                "kind": "bold"
+              }
+            ],
+            "placeholders": [],
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "id": "b4.r1.c4",
+            "text": "Amount",
+            "style": {
+              "align": null,
+              "font_size_pt": null,
+              "color": "#222222",
+              "space_before_pt": null,
+              "space_after_pt": null
+            },
+            "marks": [
+              {
+                "start": 0,
+                "end": 6,
+                "kind": "bold"
+              }
+            ],
+            "placeholders": [],
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ],
+        [
+          {
+            "id": "b4.r2.c1",
+            "text": "Cotton cloth, 1 m",
+            "style": {
+              "align": null,
+              "font_size_pt": null,
+              "color": "#222222",
+              "space_before_pt": null,
+              "space_after_pt": null
+            },
+            "marks": [],
+            "placeholders": [],
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "id": "b4.r2.c2",
+            "text": "20",
+            "style": {
+              "align": null,
+              "font_size_pt": null,
+              "color": "#222222",
+              "space_before_pt": null,
+              "space_after_pt": null
+            },
+            "marks": [],
+            "placeholders": [],
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "id": "b4.r2.c3",
+            "text": "₹150.00",
+            "style": {
+              "align": null,
+              "font_size_pt": null,
+              "color": "#222222",
+              "space_before_pt": null,
+              "space_after_pt": null
+            },
+            "marks": [],
+            "placeholders": [],
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "id": "b4.r2.c4",
+            "text": "₹3,000.00",
+            "style": {
+              "align": null,
+              "font_size_pt": null,
+              "color": "#222222",
+              "space_before_pt": null,
+              "space_after_pt": null
+            },
+            "marks": [],
+            "placeholders": [],
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ],
+        [
+          {
+            "id": "b4.r3.c1",
+            "text": "Thread, box",
+            "style": {
+              "align": null,
+              "font_size_pt": null,
+              "color": "#222222",
+              "space_before_pt": null,
+              "space_after_pt": null
+            },
+            "marks": [],
+            "placeholders": [],
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "id": "b4.r3.c2",
+            "text": "5",
+            "style": {
+              "align": null,
+              "font_size_pt": null,
+              "color": "#222222",
+              "space_before_pt": null,
+              "space_after_pt": null
+            },
+            "marks": [],
+            "placeholders": [],
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "id": "b4.r3.c3",
+            "text": "₹80.00",
+            "style": {
+              "align": null,
+              "font_size_pt": null,
+              "color": "#222222",
+              "space_before_pt": null,
+              "space_after_pt": null
+            },
+            "marks": [],
+            "placeholders": [],
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "id": "b4.r3.c4",
+            "text": "₹400.00",
+            "style": {
+              "align": null,
+              "font_size_pt": null,
+              "color": "#222222",
+              "space_before_pt": null,
+              "space_after_pt": null
+            },
+            "marks": [],
+            "placeholders": [],
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ],
+        [
+          {
+            "id": "b4.r4.c1",
+            "text": "GST 18%",
+            "style": {
+              "align": "right",
+              "font_size_pt": null,
+              "color": "#222222",
+              "space_before_pt": null,
+              "space_after_pt": null
+            },
+            "marks": [],
+            "placeholders": [],
+            "colspan": 3,
+            "rowspan": 1
+          },
+          {
+            "id": "b4.r4.c2",
+            "text": "₹612.00",
+            "style": {
+              "align": null,
+              "font_size_pt": null,
+              "color": "#222222",
+              "space_before_pt": null,
+              "space_after_pt": null
+            },
+            "marks": [],
+            "placeholders": [],
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ],
+        [
+          {
+            "id": "b4.r5.c1",
+            "text": "Total",
+            "style": {
+              "align": "right",
+              "font_size_pt": null,
+              "color": "#222222",
+              "space_before_pt": null,
+              "space_after_pt": null
+            },
+            "marks": [
+              {
+                "start": 0,
+                "end": 5,
+                "kind": "bold"
+              }
+            ],
+            "placeholders": [],
+            "colspan": 3,
+            "rowspan": 1
+          },
+          {
+            "id": "b4.r5.c2",
+            "text": "₹4,012.00",
+            "style": {
+              "align": null,
+              "font_size_pt": null,
+              "color": "#222222",
+              "space_before_pt": null,
+              "space_after_pt": null
+            },
+            "marks": [
+              {
+                "start": 0,
+                "end": 9,
+                "kind": "bold"
+              }
+            ],
+            "placeholders": [],
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      ],
+      "header_rows": 1,
+      "repeat": null
+    },
+    {
+      "id": "b5",
+      "text": "Payment",
+      "style": {
+        "align": null,
+        "font_size_pt": null,
+        "color": "#222222",
+        "space_before_pt": null,
+        "space_after_pt": null
+      },
+      "marks": [],
+      "placeholders": [],
+      "type": "heading",
+      "level": 2
+    },
+    {
+      "id": "b6",
+      "type": "list",
+      "start": 1,
+      "items": [
+        {
+          "id": "b6.i1",
+          "text": "Pay by 30 January 2027.",
+          "style": {
+            "align": null,
+            "font_size_pt": null,
+            "color": "#222222",
+            "space_before_pt": null,
+            "space_after_pt": null
+          },
+          "marks": [],
+          "placeholders": [],
+          "level": 0,
+          "ordered": true
+        },
+        {
+          "id": "b6.i2",
+          "text": "Use one of these methods:",
+          "style": {
+            "align": null,
+            "font_size_pt": null,
+            "color": "#222222",
+            "space_before_pt": null,
+            "space_after_pt": null
+          },
+          "marks": [],
+          "placeholders": [],
+          "level": 0,
+          "ordered": true
+        },
+        {
+          "id": "b6.i3",
+          "text": "Bank transfer",
+          "style": {
+            "align": null,
+            "font_size_pt": null,
+            "color": "#222222",
+            "space_before_pt": null,
+            "space_after_pt": null
+          },
+          "marks": [],
+          "placeholders": [],
+          "level": 1,
+          "ordered": false
+        },
+        {
+          "id": "b6.i4",
+          "text": "UPI",
+          "style": {
+            "align": null,
+            "font_size_pt": null,
+            "color": "#222222",
+            "space_before_pt": null,
+            "space_after_pt": null
+          },
+          "marks": [],
+          "placeholders": [],
+          "level": 1,
+          "ordered": false
+        },
+        {
+          "id": "b6.i5",
+          "text": "Quote the invoice number.",
+          "style": {
+            "align": null,
+            "font_size_pt": null,
+            "color": "#222222",
+            "space_before_pt": null,
+            "space_after_pt": null
+          },
+          "marks": [],
+          "placeholders": [],
+          "level": 0,
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "id": "b7",
+      "text": "Questions? Write to accounts@example.com.",
+      "style": {
+        "align": null,
+        "font_size_pt": null,
+        "color": "#222222",
+        "space_before_pt": null,
+        "space_after_pt": null
+      },
+      "marks": [],
+      "placeholders": [],
+      "type": "paragraph"
+    }
+  ],
+  "footer": [],
+  "fields": []
+}

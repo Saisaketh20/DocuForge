@@ -40,7 +40,7 @@ class ParseWarning:
 
 @dataclass(frozen=True)
 class ParseResult:
-    document: Document  # raw: it still has to go through normalize()
+    document: Document  # raw from a parser, clean from services.conversion.read_document
     images: Mapping[str, bytes] = field(default_factory=dict)  # by Image.key
     warnings: tuple[ParseWarning, ...] = ()
 

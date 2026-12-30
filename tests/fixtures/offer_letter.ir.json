@@ -1,0 +1,473 @@
+{
+  "ir_version": 1,
+  "header": [
+    {
+      "id": "b1",
+      "text": "Nila Textiles Private Limited",
+      "style": {
+        "align": null,
+        "font_size_pt": null,
+        "color": null,
+        "space_before_pt": null,
+        "space_after_pt": 0.0
+      },
+      "marks": [],
+      "placeholders": [],
+      "type": "paragraph"
+    },
+    {
+      "id": "b2",
+      "type": "image",
+      "key": "images/b2739033093b299d2644d52db4619f38713cfe520e651503826e634ba15c0da5.png",
+      "width_pt": 90.0,
+      "alt": "Nila Textiles logo"
+    }
+  ],
+  "body": [
+    {
+      "id": "b3",
+      "text": "Offer of employment",
+      "style": {
+        "align": null,
+        "font_size_pt": 14.0,
+        "color": "#365f91",
+        "space_before_pt": 24.0,
+        "space_after_pt": 0.0
+      },
+      "marks": [
+        {
+          "start": 0,
+          "end": 19,
+          "kind": "bold"
+        }
+      ],
+      "placeholders": [],
+      "type": "heading",
+      "level": 1
+    },
+    {
+      "id": "b4",
+      "text": "5 January 2027",
+      "style": {
+        "align": "right",
+        "font_size_pt": null,
+        "color": null,
+        "space_before_pt": null,
+        "space_after_pt": null
+      },
+      "marks": [],
+      "placeholders": [],
+      "type": "paragraph"
+    },
+    {
+      "id": "b5",
+      "text": "Asha Rao\n12 Sample Street\nPune 411001",
+      "style": {
+        "align": null,
+        "font_size_pt": null,
+        "color": null,
+        "space_before_pt": null,
+        "space_after_pt": null
+      },
+      "marks": [],
+      "placeholders": [],
+      "type": "paragraph"
+    },
+    {
+      "id": "b6",
+      "text": "Dear Asha Rao,",
+      "style": {
+        "align": null,
+        "font_size_pt": null,
+        "color": null,
+        "space_before_pt": null,
+        "space_after_pt": null
+      },
+      "marks": [],
+      "placeholders": [],
+      "type": "paragraph"
+    },
+    {
+      "id": "b7",
+      "text": "We are pleased to offer you the position of Quality Engineer, starting on 1 February 2027.",
+      "style": {
+        "align": null,
+        "font_size_pt": null,
+        "color": null,
+        "space_before_pt": null,
+        "space_after_pt": null
+      },
+      "marks": [
+        {
+          "start": 44,
+          "end": 60,
+          "kind": "bold"
+        },
+        {
+          "start": 74,
+          "end": 89,
+          "kind": "bold"
+        }
+      ],
+      "placeholders": [],
+      "type": "paragraph"
+    },
+    {
+      "id": "b8",
+      "text": "Salary",
+      "style": {
+        "align": null,
+        "font_size_pt": 13.0,
+        "color": "#4f81bd",
+        "space_before_pt": 10.0,
+        "space_after_pt": 0.0
+      },
+      "marks": [
+        {
+          "start": 0,
+          "end": 6,
+          "kind": "bold"
+        }
+      ],
+      "placeholders": [],
+      "type": "heading",
+      "level": 2
+    },
+    {
+      "id": "b9",
+      "type": "table",
+      "rows": [
+        [
+          {
+            "id": "b9.r1.c1",
+            "text": "Part",
+            "style": {
+              "align": null,
+              "font_size_pt": null,
+              "color": null,
+              "space_before_pt": null,
+              "space_after_pt": null
+            },
+            "marks": [],
+            "placeholders": [],
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "id": "b9.r1.c2",
+            "text": "Per month",
+            "style": {
+              "align": null,
+              "font_size_pt": null,
+              "color": null,
+              "space_before_pt": null,
+              "space_after_pt": null
+            },
+            "marks": [],
+            "placeholders": [],
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "id": "b9.r1.c3",
+            "text": "Per year",
+            "style": {
+              "align": null,
+              "font_size_pt": null,
+              "color": null,
+              "space_before_pt": null,
+              "space_after_pt": null
+            },
+            "marks": [],
+            "placeholders": [],
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ],
+        [
+          {
+            "id": "b9.r2.c1",
+            "text": "Basic pay",
+            "style": {
+              "align": null,
+              "font_size_pt": null,
+              "color": null,
+              "space_before_pt": null,
+              "space_after_pt": null
+            },
+            "marks": [],
+            "placeholders": [],
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "id": "b9.r2.c2",
+            "text": "INR 40,000",
+            "style": {
+              "align": null,
+              "font_size_pt": null,
+              "color": null,
+              "space_before_pt": null,
+              "space_after_pt": null
+            },
+            "marks": [],
+            "placeholders": [],
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "id": "b9.r2.c3",
+            "text": "INR 4,80,000",
+            "style": {
+              "align": null,
+              "font_size_pt": null,
+              "color": null,
+              "space_before_pt": null,
+              "space_after_pt": null
+            },
+            "marks": [],
+            "placeholders": [],
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ],
+        [
+          {
+            "id": "b9.r3.c1",
+            "text": "Allowance",
+            "style": {
+              "align": null,
+              "font_size_pt": null,
+              "color": null,
+              "space_before_pt": null,
+              "space_after_pt": null
+            },
+            "marks": [],
+            "placeholders": [],
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "id": "b9.r3.c2",
+            "text": "INR 10,000",
+            "style": {
+              "align": null,
+              "font_size_pt": null,
+              "color": null,
+              "space_before_pt": null,
+              "space_after_pt": null
+            },
+            "marks": [],
+            "placeholders": [],
+            "colspan": 1,
+            "rowspan": 1
+          },
+          {
+            "id": "b9.r3.c3",
+            "text": "INR 1,20,000",
+            "style": {
+              "align": null,
+              "font_size_pt": null,
+              "color": null,
+              "space_before_pt": null,
+              "space_after_pt": null
+            },
+            "marks": [],
+            "placeholders": [],
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ],
+        [
+          {
+            "id": "b9.r4.c1",
+            "text": "Total",
+            "style": {
+              "align": null,
+              "font_size_pt": null,
+              "color": null,
+              "space_before_pt": null,
+              "space_after_pt": null
+            },
+            "marks": [],
+            "placeholders": [],
+            "colspan": 2,
+            "rowspan": 1
+          },
+          {
+            "id": "b9.r4.c2",
+            "text": "INR 6,00,000",
+            "style": {
+              "align": null,
+              "font_size_pt": null,
+              "color": null,
+              "space_before_pt": null,
+              "space_after_pt": null
+            },
+            "marks": [],
+            "placeholders": [],
+            "colspan": 1,
+            "rowspan": 1
+          }
+        ]
+      ],
+      "header_rows": 1,
+      "repeat": null
+    },
+    {
+      "id": "b10",
+      "text": "Terms",
+      "style": {
+        "align": null,
+        "font_size_pt": 13.0,
+        "color": "#4f81bd",
+        "space_before_pt": 10.0,
+        "space_after_pt": 0.0
+      },
+      "marks": [
+        {
+          "start": 0,
+          "end": 5,
+          "kind": "bold"
+        }
+      ],
+      "placeholders": [],
+      "type": "heading",
+      "level": 2
+    },
+    {
+      "id": "b11",
+      "type": "list",
+      "start": 1,
+      "items": [
+        {
+          "id": "b11.i1",
+          "text": "The first six months are a trial period.",
+          "style": {
+            "align": null,
+            "font_size_pt": null,
+            "color": null,
+            "space_before_pt": null,
+            "space_after_pt": null
+          },
+          "marks": [],
+          "placeholders": [],
+          "level": 0,
+          "ordered": true
+        },
+        {
+          "id": "b11.i2",
+          "text": "Working hours:",
+          "style": {
+            "align": null,
+            "font_size_pt": null,
+            "color": null,
+            "space_before_pt": null,
+            "space_after_pt": null
+          },
+          "marks": [],
+          "placeholders": [],
+          "level": 0,
+          "ordered": true
+        },
+        {
+          "id": "b11.i3",
+          "text": "Monday to Friday",
+          "style": {
+            "align": null,
+            "font_size_pt": null,
+            "color": null,
+            "space_before_pt": null,
+            "space_after_pt": null
+          },
+          "marks": [],
+          "placeholders": [],
+          "level": 1,
+          "ordered": false
+        },
+        {
+          "id": "b11.i4",
+          "text": "9:00 to 17:30",
+          "style": {
+            "align": null,
+            "font_size_pt": null,
+            "color": null,
+            "space_before_pt": null,
+            "space_after_pt": null
+          },
+          "marks": [],
+          "placeholders": [],
+          "level": 1,
+          "ordered": false
+        }
+      ]
+    },
+    {
+      "id": "b12",
+      "text": "The next clause applies after the trial period.",
+      "style": {
+        "align": null,
+        "font_size_pt": null,
+        "color": null,
+        "space_before_pt": null,
+        "space_after_pt": null
+      },
+      "marks": [],
+      "placeholders": [],
+      "type": "paragraph"
+    },
+    {
+      "id": "b13",
+      "type": "list",
+      "start": 3,
+      "items": [
+        {
+          "id": "b13.i1",
+          "text": "The notice period is 60 days.",
+          "style": {
+            "align": null,
+            "font_size_pt": null,
+            "color": null,
+            "space_before_pt": null,
+            "space_after_pt": null
+          },
+          "marks": [],
+          "placeholders": [],
+          "level": 0,
+          "ordered": true
+        }
+      ]
+    },
+    {
+      "id": "b14",
+      "text": "Yours sincerely,\nVikram Example\nHead of People",
+      "style": {
+        "align": null,
+        "font_size_pt": null,
+        "color": null,
+        "space_before_pt": null,
+        "space_after_pt": null
+      },
+      "marks": [],
+      "placeholders": [],
+      "type": "paragraph"
+    }
+  ],
+  "footer": [
+    {
+      "id": "b15",
+      "text": "Nila Textiles, 14 Example Road, Coimbatore",
+      "style": {
+        "align": null,
+        "font_size_pt": null,
+        "color": null,
+        "space_before_pt": null,
+        "space_after_pt": 0.0
+      },
+      "marks": [],
+      "placeholders": [],
+      "type": "paragraph"
+    }
+  ],
+  "fields": []
+}

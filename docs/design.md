@@ -328,6 +328,7 @@ flowchart TB
 docuforge/
   src/docuforge/
     main.py               create the FastAPI app
+    cli.py                the `docuforge` command
     config.py             typed settings from environment variables
     errors.py             application error types
     core/
@@ -335,7 +336,7 @@ docuforge/
       normalize.py        clean and number blocks
       validate.py         meaning and fidelity checks
       fill.py             data + template -> filled IR
-    parsers/              base.py, common.py, docx/, html/, pdf.py
+    parsers/              base.py, common.py, detect.py, docx/, html/, pdf.py
     renderers/            base.py, html.py, pdf.py, docx.py, page.html.j2
     llm/
       base.py             LLMProvider interface
