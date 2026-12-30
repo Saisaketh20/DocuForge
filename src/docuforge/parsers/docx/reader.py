@@ -23,6 +23,12 @@ from docuforge.core.ir import (
 )
 from docuforge.parsers.base import WarningCode
 from docuforge.parsers.common import ListEntry, Piece, TextBuilder, group_lists, to_cell
+from docuforge.parsers.docx.fields import (
+    OTHER_PAGE_NUMBERS,
+    PAGE_NUMBERS,
+    OpenField,
+    ParagraphText,
+)
 from docuforge.parsers.docx.images import read_images
 from docuforge.parsers.docx.numbering import ListPosition, Numbering
 from docuforge.parsers.docx.styles import ParagraphFormat, RunFormat, StyleSheet
@@ -43,7 +49,6 @@ UNSUPPORTED = {
     qn("m:oMath"): WarningCode.EQUATION,
     qn("m:oMathPara"): WarningCode.EQUATION,
 }
-PAGE_FIELDS = {"PAGE", "NUMPAGES"}
 
 
 class PartReader:
@@ -90,8 +95,9 @@ class PartReader:
     def _read_paragraph(self, paragraph: BaseOxmlElement) -> Iterator[Piece]:
         formatting = ParagraphFormat(paragraph, self._styles)
         position = self._numbering.next_position(formatting)
-        segments = [TextBuilder()]
-        self._read_inline(paragraph, formatting, RunFormat(), segments)
+        text = ParagraphText()
+        self._read_inline(paragraph, formatting, RunFormat(), text)
+        segments = text.segments
 
         if formatting.page_break_before:
             yield PageBreak(id=self._next_id())
@@ -113,6 +119,7 @@ class PartReader:
             text=segment.text,
             style=formatting.block_style(segment.font_size_pt, segment.color),
             marks=tuple(segment.marks),
+            page_numbers=tuple(segment.page_numbers),
         )
         if level is not None:
             if position is not None and position.ordered:
@@ -130,50 +137,82 @@ class PartReader:
         parent: BaseOxmlElement,
         formatting: ParagraphFormat,
         run: RunFormat,
-        segments: list[TextBuilder],
+        text: ParagraphText,
     ) -> None:
         """Add the text inside `parent` to the last segment."""
         for child in content(parent):
             tag = child.tag
             if tag == qn("w:t"):
-                self._add_text(child.text or "", run, segments)
+                self._add_text(child.text or "", run, text)
             elif tag in TEXT_FOR_TAG:
-                self._add_text(TEXT_FOR_TAG[tag], run, segments)
+                self._add_text(TEXT_FOR_TAG[tag], run, text)
             elif tag == qn("w:br"):
                 if child.get(qn("w:type")) == "page":
-                    segments.append(TextBuilder())
+                    text.segments.append(TextBuilder())
                 else:
-                    self._add_text("\n", run, segments)
+                    self._add_text("\n", run, text)
             elif tag == qn("w:instrText"):
-                self._check_field(child.text)  # a code such as PAGE. Its result is separate text
+                if text.fields:
+                    text.fields[-1].code += child.text or ""  # Word may split a code in pieces
+            elif tag == qn("w:fldChar"):
+                self._read_field_marker(child.get(qn("w:fldCharType")), run, text)
+            elif tag == qn("w:fldSimple"):  # the short form: code and result in one element
+                text.fields.append(OpenField(code=child.get(qn("w:instr"), "")))
+                text.fields[-1].start_result(text.last)
+                self._read_inline(child, formatting, run, text)
+                self._read_field_marker("end", run, text)
             elif tag in GRAPHICS:
-                self._read_graphic(child, run, segments)
+                self._read_graphic(child, run, text.last)
             elif tag in UNSUPPORTED:
                 self.warnings[UNSUPPORTED[tag]] += 1
             else:
                 # A run, or a wrapper around runs. Unknown wrappers are searched, not skipped.
                 if tag == qn("w:hyperlink"):
                     self.warnings[WarningCode.LINK_ADDRESS] += 1
-                elif tag == qn("w:fldSimple"):
-                    self._check_field(child.get(qn("w:instr")))
                 inner = formatting.run_format(child) if tag == qn("w:r") else run
-                self._read_inline(child, formatting, inner, segments)
+                self._read_inline(child, formatting, inner, text)
 
-    def _check_field(self, code: str | None) -> None:
-        if code and code.split()[:1] and code.split()[0].upper() in PAGE_FIELDS:
-            self.warnings[WarningCode.PAGE_NUMBER] += 1
+    def _read_field_marker(self, kind: str | None, run: RunFormat, text: ParagraphText) -> None:
+        if kind == "begin":
+            text.fields.append(OpenField())
+        elif kind == "separate" and text.fields:
+            text.fields[-1].start_result(text.last)
+        elif kind == "end" and text.fields:
+            self._end_field(text.fields.pop(), run, text)
+        # Other markers belong to a field that began in an earlier paragraph, such as a
+        # table of contents. Its result is read as normal text.
 
-    def _add_text(self, text: str, run: RunFormat, segments: list[TextBuilder]) -> None:
-        if run.hidden:
-            if not text.isspace():
-                self.warnings[WarningCode.HIDDEN_TEXT] += 1
+    def _end_field(self, ended: OpenField, run: RunFormat, text: ParagraphText) -> None:
+        kind = PAGE_NUMBERS.get(ended.name)
+        if kind is None:
+            self.warnings[WarningCode.PAGE_NUMBER] += ended.name in OTHER_PAGE_NUMBERS
             return
-        self.warnings[WarningCode.TEXT_EFFECT] += run.has_effect and not text.isspace()
-        segments[-1].add(text, run.kinds, run.font_size_pt, run.color)
+        is_split = ended.segment is not None and ended.segment is not text.last
+        if text.is_inside_code or is_split:  # for example a calculation: page number - 1
+            self.warnings[WarningCode.PAGE_NUMBER] += 1
+            return
+        if ended.is_hidden or run.hidden:
+            return
+        start = len(text.last.text) if ended.segment is None else ended.start
+        if any(number.end > start for number in text.last.page_numbers):
+            self.warnings[WarningCode.PAGE_NUMBER] += 1  # a page number in this one's result
+            return
+        if not text.last.text[start:].strip():
+            # Programs that write DOCX files often leave the result out. Word shows a number.
+            self._add_text("1", run, text)
+        text.last.add_page_number(start, kind)
+        self.warnings[WarningCode.NUMBER_STYLE] += ended.has_number_style
 
-    def _read_graphic(
-        self, graphic: BaseOxmlElement, run: RunFormat, segments: list[TextBuilder]
-    ) -> None:
+    def _add_text(self, added: str, run: RunFormat, text: ParagraphText) -> None:
+        if run.hidden or text.is_inside_code:
+            if text.fields:
+                text.fields[-1].is_hidden = True
+            self.warnings[WarningCode.HIDDEN_TEXT] += bool(added.strip())
+            return
+        self.warnings[WarningCode.TEXT_EFFECT] += run.has_effect and not added.isspace()
+        text.last.add(added, run.kinds, run.font_size_pt, run.color)
+
+    def _read_graphic(self, graphic: BaseOxmlElement, run: RunFormat, text: TextBuilder) -> None:
         if run.hidden:
             return
         has_text = next(graphic.iter(qn("w:txbxContent")), None) is not None
@@ -183,6 +222,6 @@ class PartReader:
             self.warnings[WarningCode.IMAGE] += unreadable
         for image in images:
             self.images[image.key] = image.data
-            segments[-1].add_image(
+            text.add_image(
                 Image(id=self._next_id(), key=image.key, width_pt=image.width_pt, alt=image.alt)
             )

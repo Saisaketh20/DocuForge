@@ -14,6 +14,7 @@ from docuforge.core.ir import (
     PageBreak,
     Paragraph,
     Table,
+    TextBlock,
 )
 from docuforge.errors import DocuForgeError
 from docuforge.services.conversion import read_document
@@ -67,24 +68,32 @@ def outline(document: Document) -> Iterator[str]:
 def _describe(block: Block) -> Iterator[str]:
     match block:
         case Heading():
-            yield _line(block.id, f"heading {block.level}", block.text)
+            yield _text_line(block, f"heading {block.level}")
         case Paragraph():
-            yield _line(block.id, "paragraph", block.text)
+            yield _text_line(block, "paragraph")
         case ListBlock():
             yield _line(block.id, "list", f"starts at {block.start}")
             for item in block.items:
                 kind = "number" if item.ordered else "bullet"
-                yield _line(item.id, f"{kind}, level {item.level}", item.text)
+                yield _text_line(item, f"{kind}, level {item.level}")
         case Table():
             yield _line(block.id, "table", f"{len(block.rows)} rows")
             for cell in (cell for row in block.rows for cell in row):
                 merged = cell.colspan > 1 or cell.rowspan > 1
                 size = f", {cell.colspan} wide, {cell.rowspan} high" if merged else ""
-                yield _line(cell.id, f"cell{size}", cell.text)
+                yield _text_line(cell, f"cell{size}")
         case Image():
             yield _line(block.id, "image", block.alt)
         case PageBreak():
             yield _line(block.id, "page break", "")
+
+
+def _text_line(part: TextBlock, kind: str) -> str:
+    live = ", ".join(
+        f"{number.kind} page = {part.text[number.start : number.end]}"
+        for number in part.page_numbers
+    )
+    return _line(part.id, f"{kind} ({live})" if live else kind, part.text)
 
 
 def _line(block_id: str, kind: str, text: str) -> str:

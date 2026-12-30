@@ -111,11 +111,5 @@ class TableReader:
 
 
 def _finish(cell: _Cell) -> TableCell:
-    return TableCell(
-        id=cell.content.id,
-        text=cell.content.text,
-        style=cell.content.style,
-        marks=cell.content.marks,
-        colspan=cell.colspan,
-        rowspan=cell.rowspan,
-    )
+    size = {"colspan": cell.colspan, "rowspan": cell.rowspan}
+    return TableCell(**dict(cell.content) | size)

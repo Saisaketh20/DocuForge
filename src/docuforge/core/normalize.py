@@ -15,6 +15,7 @@ from docuforge.core.ir import (
     ListBlock,
     Mark,
     PageBreak,
+    Span,
     Table,
     TextBlock,
 )
@@ -73,8 +74,13 @@ def _normalize_block(block: Block, block_id: str) -> Block:
 
 def _normalize_text[T: TextBlock](part: T, part_id: str) -> T:
     text, positions = clean_text(part.text)
-    marks = _merge_marks(_move_marks(part.marks, positions))
-    return _rebuild(part, id=part_id, text=text, marks=marks)
+    return _rebuild(
+        part,
+        id=part_id,
+        text=text,
+        marks=_merge_marks(_move_spans(part.marks, positions)),
+        page_numbers=tuple(_move_spans(part.page_numbers, positions)),
+    )
 
 
 def _rebuild[M: IRModel](model: M, **changes: object) -> M:
@@ -120,11 +126,11 @@ def _replace_char(char: str) -> str:
     return char
 
 
-def _move_marks(marks: Iterable[Mark], positions: list[int]) -> Iterator[Mark]:
-    for mark in marks:
-        start, end = positions[mark.start], positions[mark.end]
-        if start < end:  # otherwise all the marked characters were removed
-            yield Mark(start=start, end=end, kind=mark.kind)
+def _move_spans[S: Span](spans: Iterable[S], positions: list[int]) -> Iterator[S]:
+    for span in spans:
+        start, end = positions[span.start], positions[span.end]
+        if start < end:  # otherwise all the characters in the span were removed
+            yield _rebuild(span, start=start, end=end)
 
 
 def _merge_marks(marks: Iterable[Mark]) -> tuple[Mark, ...]:

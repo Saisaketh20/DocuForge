@@ -12,6 +12,7 @@ from docuforge.core.ir import (
     ListItem,
     Mark,
     PageBreak,
+    PageNumber,
     Paragraph,
     Style,
     Table,
@@ -101,6 +102,17 @@ def test_separate_marks_are_not_merged() -> None:
     )
 
     assert marked_text(block) == [("bold", "one"), ("bold", "two")]
+
+
+def test_page_number_moves_with_its_text() -> None:
+    number = PageNumber(start=8, end=10, kind="current")
+    raw = Paragraph(id="b1", text="  Page  12 ", page_numbers=(number,))
+
+    (block,) = normalize(Document(body=(raw,))).body
+
+    assert isinstance(block, Paragraph)
+    assert block.text == "Page 12"
+    assert block.page_numbers == (PageNumber(start=5, end=7, kind="current"),)
 
 
 # Blocks and ids

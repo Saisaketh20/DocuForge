@@ -259,7 +259,7 @@ def test_invisible_text_is_left_out() -> None:
     )
 
     assert texts(result) == ["Page 7"]
-    assert warnings(result) == {WarningCode.HIDDEN_TEXT: 1, WarningCode.PAGE_NUMBER: 1}
+    assert warnings(result) == {WarningCode.HIDDEN_TEXT: 1}
 
 
 def test_unsupported_content_is_reported() -> None:

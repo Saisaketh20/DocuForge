@@ -21,7 +21,7 @@ from docuforge.parsers.common import to_warnings, used_images
 from docuforge.parsers.docx.numbering import Numbering
 from docuforge.parsers.docx.reader import PartReader
 from docuforge.parsers.docx.styles import StyleSheet
-from docuforge.parsers.docx.wordxml import is_on
+from docuforge.parsers.docx.wordxml import first_value, is_on
 
 MAX_UNPACKED_BYTES = 100 * 1024 * 1024
 
@@ -83,6 +83,7 @@ class _DocumentReader:
             body=tuple(body),
             footer=tuple(self._read_repeated("footer")),
         )
+        self._warnings[WarningCode.PAGE_NUMBER] += _counts_pages_differently(document, self._body)
         return ParseResult(
             document=document,
             images=used_images(document.blocks(), self._images),
@@ -143,6 +144,20 @@ def _related(part: Part, relationship_type: str) -> BaseOxmlElement | None:
         if relationship.reltype == relationship_type and not relationship.is_external:
             return getattr(relationship.target_part, "element", None)
     return None
+
+
+def _counts_pages_differently(document: Document, body: BaseOxmlElement) -> bool:
+    """Whether page numbers are shown and do not simply run 1, 2, 3 through the document."""
+    parts = (part for block in document.blocks() for part in text_parts(block))
+    if not any(number.kind == "current" for part in parts for number in part.page_numbers):
+        return False
+    for position, section in enumerate(body.iter(qn("w:sectPr"))):
+        style = first_value([section], "w:pgNumType", "w:fmt")
+        start = first_value([section], "w:pgNumType", "w:start")
+        restarts = start is not None and (position > 0 or start != "1")
+        if restarts or style not in (None, "decimal"):
+            return True
+    return False
 
 
 def _visible_content(blocks: list[Block]) -> list[str]:

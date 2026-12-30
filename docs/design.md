@@ -168,12 +168,13 @@ This is one paragraph of a payment reminder after field detection:
 | Element | How it is represented |
 | --- | --- |
 | Heading | `text` plus `level` 1 to 6 |
-| Paragraph | `text`, `marks` for bold, italic and underline, `placeholders` |
+| Paragraph | `text`, `marks` for bold, italic and underline, `placeholders`, `page_numbers` |
 | List | Items that each have an id, text, a nesting `level` and an `ordered` flag, because a numbered list can contain bullets. `start` is the first number, so a continued list keeps its numbering |
 | Table | Rows of cells. Each cell has an id such as `b7.r2.c1` and holds text like a paragraph. `colspan` and `rowspan` describe merged cells, and the cells must fill a rectangle |
 | Repeating rows | `repeat` on a table names a list field and the row to copy, for example `invoices`. The list field defines its own inner fields, usable only in that row. The row cannot be part of a vertical merge |
 | Image | Storage key, width and alt text. Image bytes stay out of the JSON |
 | Page break | A marker with no text |
+| Page number | A span beside the text, like a mark, that is the `current` page or the `total`. The text keeps the original number, and renderers put the real one there |
 | Field | A name unique in the whole document, inner fields included, plus type, required and sample |
 | Style | A short allowed list: alignment, font size, colour, spacing. No free-form CSS |
 
@@ -195,7 +196,7 @@ The IR is simpler than Word, so the DOCX parser follows these rules:
 - The first header and the first footer with content are kept. Different ones for other pages are reported.
 - List numbers are counted the way Word counts them, so an interrupted list keeps its numbers. Styles such as (a) or 1.1, and automatic numbers on headings, are reported.
 - A cell holds text only. Lists and tables inside a cell become lines of text and are reported.
-- Page numbers are kept as the fixed text last shown, and are reported.
+- The Word fields `PAGE` and `NUMPAGES` become page number spans. Page numbers that the IR cannot describe are kept as fixed text and reported: calculated ones, the page of a bookmark, and numbering that restarts or is not 1, 2, 3.
 
 The HTML parser follows these rules:
 
@@ -214,7 +215,7 @@ The normalizer runs once, between parsing and field detection. After it, only a 
 
 - Runs of spaces, tabs and non-breaking spaces become one space. Line breaks stay.
 - Control characters, zero-width spaces and soft hyphens are removed. Zero-width joiners stay, because Indian scripts and emoji need them.
-- Marks move with their text, and touching marks of the same kind are joined.
+- Marks and page numbers move with their text, and touching marks of the same kind are joined.
 - Empty paragraphs are dropped. Empty list items and table cells stay, so numbering and table shape do not change.
 - Final ids are assigned in reading order: header, body, footer.
 
@@ -247,7 +248,7 @@ The normalizer runs once, between parsing and field detection. After it, only a 
 
 Valid JSON can still be wrong. A schema cannot tell that `Asha Rao` was labelled `company_name`, or that a date was missed. The user’s review and the evaluation set cover that gap.
 
-The IR models themselves reject spans outside the text and overlapping placeholders, so user edits and stored templates get the same protection as LLM output. The validator reports these problems back to the model.
+The IR models themselves reject spans outside the text and overlapping placeholders or page numbers, so user edits and stored templates get the same protection as LLM output. The validator reports these problems back to the model.
 
 ### Retries
 

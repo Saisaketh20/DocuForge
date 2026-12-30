@@ -5,7 +5,7 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from docuforge.core.ir import Heading, Mark, Paragraph, Placeholder, Span, Style
+from docuforge.core.ir import Heading, Mark, PageNumber, Paragraph, Placeholder, Span, Style
 
 REMINDER = "Dear Asha Rao, your payment of INR 12,500 is due on 15 January 2027."
 
@@ -68,6 +68,7 @@ def test_span_may_end_at_the_last_character() -> None:
     [
         {"marks": (Mark(start=0, end=6, kind="bold"),)},
         {"placeholders": (Placeholder(start=0, end=6, field="name"),)},
+        {"page_numbers": (PageNumber(start=0, end=6, kind="current"),)},
     ],
 )
 def test_span_past_the_end_of_the_text_is_rejected(spans: dict[str, Any]) -> None:
@@ -82,6 +83,16 @@ def test_overlapping_placeholders_are_rejected_in_any_order() -> None:
     for placeholders in [(first, second), (second, first)]:
         with pytest.raises(ValidationError, match="overlap"):
             Paragraph(id="b1", text="Asha Rao", placeholders=placeholders)
+
+
+def test_a_page_number_cannot_overlap_a_placeholder() -> None:
+    with pytest.raises(ValidationError, match="overlap"):
+        Paragraph(
+            id="b1",
+            text="Page 1",
+            placeholders=(Placeholder(start=0, end=6, field="label"),),
+            page_numbers=(PageNumber(start=5, end=6, kind="current"),),
+        )
 
 
 def test_touching_placeholders_are_allowed() -> None:

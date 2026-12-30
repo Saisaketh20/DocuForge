@@ -22,7 +22,7 @@ class WarningCode(StrEnum):
     IMAGE = "image"  # an image, chart or drawing that could not be kept
     LINK_ADDRESS = "link_address"  # the text of the link is kept
     NUMBER_STYLE = "number_style"  # numbering such as (a), iv or 1.1 became 1, 2, 3
-    PAGE_NUMBER = "page_number"  # kept as the fixed text that was last shown
+    PAGE_NUMBER = "page_number"  # one that Word counts in a way the IR cannot describe
     STYLE_SHEET = "style_sheet"  # CSS outside `style` attributes is not read
     SYMBOL = "symbol"
     TEXT_BOX = "text_box"

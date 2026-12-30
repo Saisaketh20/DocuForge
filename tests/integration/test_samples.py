@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from docuforge.core.ir import Document, ListBlock, Table, text_parts
+from docuforge.core.ir import Document, ListBlock, PageNumber, Table, text_parts
 from docuforge.parsers.base import ParseResult, WarningCode
 from docuforge.services.conversion import read_document
 
@@ -40,7 +40,11 @@ def test_offer_letter() -> None:
     (table,) = [block for block in result.document.body if isinstance(block, Table)]
 
     assert texts[0] == "Nila Textiles Private Limited"
-    assert texts[-1] == "Nila Textiles, 14 Example Road, Coimbatore"
+    assert texts[-2:] == ["Nila Textiles, 14 Example Road, Coimbatore", "Page 1 of 1"]
+    assert result.document.footer[-1].page_numbers == (
+        PageNumber(start=5, end=6, kind="current"),
+        PageNumber(start=10, end=11, kind="total"),
+    )
     assert "Asha Rao\n12 Sample Street\nPune 411001" in texts
     assert "We are pleased to offer you the position of Quality Engineer, " in " ".join(texts)
     assert [block.start for block in lists] == [1, 3]

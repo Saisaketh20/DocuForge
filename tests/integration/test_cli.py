@@ -26,6 +26,12 @@ def test_outline(capsys: pytest.CaptureFixture[str]) -> None:
     assert output.err == "warning: link_address x1\n"
 
 
+def test_outline_shows_page_numbers(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["inspect", str(FIXTURES / "offer_letter.docx")]) == 0
+
+    assert "paragraph (current page = 1, total page = 1): Page 1 of 1" in capsys.readouterr().out
+
+
 def test_json_output_is_a_valid_document(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["inspect", "--json", str(FIXTURES / "offer_letter.docx")]) == 0
 

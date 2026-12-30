@@ -18,6 +18,7 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import parse_xml
 from docx.oxml.ns import nsdecls, qn
 from docx.shared import Pt
+from docx.text.paragraph import Paragraph
 
 from docuforge.services.conversion import read_document
 
@@ -68,6 +69,21 @@ def add_clause(document: DocxDocument, text: str, level: int = 0) -> None:
     properties.append(parse_xml(f"<w:numPr {nsdecls('w')}>{reference}</w:numPr>"))
 
 
+def add_page_numbers(paragraph: Paragraph) -> None:
+    """Page 1 of 1, with both numbers as the fields that Word itself writes."""
+    for text, code in (("Page ", "PAGE"), (" of ", "NUMPAGES")):
+        paragraph.add_run(text)
+        run = paragraph.add_run()._r
+        for xml in (
+            '<w:fldChar {ns} w:fldCharType="begin"/>',
+            f'<w:instrText {{ns}} xml:space="preserve"> {code} </w:instrText>',
+            '<w:fldChar {ns} w:fldCharType="separate"/>',
+            "<w:t {ns}>1</w:t>",
+            '<w:fldChar {ns} w:fldCharType="end"/>',
+        ):
+            run.append(parse_xml(xml.format(ns=nsdecls("w"))))
+
+
 def build_offer_letter() -> DocxDocument:
     document = docx.Document()
     define_clause_list(document)
@@ -78,6 +94,8 @@ def build_offer_letter() -> DocxDocument:
     logo.add_run().add_picture(BytesIO(build_logo()), width=Pt(90))
     next(logo._p.iter(qn("wp:docPr"))).set("descr", "Nila Textiles logo")
     section.footer.paragraphs[0].text = "Nila Textiles, 14 Example Road, Coimbatore"
+
+    add_page_numbers(section.footer.add_paragraph())
 
     document.add_heading("Offer of employment", level=1)
     date = document.add_paragraph("5 January 2027")

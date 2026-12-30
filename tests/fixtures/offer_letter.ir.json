@@ -13,6 +13,7 @@
       },
       "marks": [],
       "placeholders": [],
+      "page_numbers": [],
       "type": "paragraph"
     },
     {
@@ -42,6 +43,7 @@
         }
       ],
       "placeholders": [],
+      "page_numbers": [],
       "type": "heading",
       "level": 1
     },
@@ -57,6 +59,7 @@
       },
       "marks": [],
       "placeholders": [],
+      "page_numbers": [],
       "type": "paragraph"
     },
     {
@@ -71,6 +74,7 @@
       },
       "marks": [],
       "placeholders": [],
+      "page_numbers": [],
       "type": "paragraph"
     },
     {
@@ -85,6 +89,7 @@
       },
       "marks": [],
       "placeholders": [],
+      "page_numbers": [],
       "type": "paragraph"
     },
     {
@@ -110,6 +115,7 @@
         }
       ],
       "placeholders": [],
+      "page_numbers": [],
       "type": "paragraph"
     },
     {
@@ -130,6 +136,7 @@
         }
       ],
       "placeholders": [],
+      "page_numbers": [],
       "type": "heading",
       "level": 2
     },
@@ -150,6 +157,7 @@
             },
             "marks": [],
             "placeholders": [],
+            "page_numbers": [],
             "colspan": 1,
             "rowspan": 1
           },
@@ -165,6 +173,7 @@
             },
             "marks": [],
             "placeholders": [],
+            "page_numbers": [],
             "colspan": 1,
             "rowspan": 1
           },
@@ -180,6 +189,7 @@
             },
             "marks": [],
             "placeholders": [],
+            "page_numbers": [],
             "colspan": 1,
             "rowspan": 1
           }
@@ -197,6 +207,7 @@
             },
             "marks": [],
             "placeholders": [],
+            "page_numbers": [],
             "colspan": 1,
             "rowspan": 1
           },
@@ -212,6 +223,7 @@
             },
             "marks": [],
             "placeholders": [],
+            "page_numbers": [],
             "colspan": 1,
             "rowspan": 1
           },
@@ -227,6 +239,7 @@
             },
             "marks": [],
             "placeholders": [],
+            "page_numbers": [],
             "colspan": 1,
             "rowspan": 1
           }
@@ -244,6 +257,7 @@
             },
             "marks": [],
             "placeholders": [],
+            "page_numbers": [],
             "colspan": 1,
             "rowspan": 1
           },
@@ -259,6 +273,7 @@
             },
             "marks": [],
             "placeholders": [],
+            "page_numbers": [],
             "colspan": 1,
             "rowspan": 1
           },
@@ -274,6 +289,7 @@
             },
             "marks": [],
             "placeholders": [],
+            "page_numbers": [],
             "colspan": 1,
             "rowspan": 1
           }
@@ -291,6 +307,7 @@
             },
             "marks": [],
             "placeholders": [],
+            "page_numbers": [],
             "colspan": 2,
             "rowspan": 1
           },
@@ -306,6 +323,7 @@
             },
             "marks": [],
             "placeholders": [],
+            "page_numbers": [],
             "colspan": 1,
             "rowspan": 1
           }
@@ -332,6 +350,7 @@
         }
       ],
       "placeholders": [],
+      "page_numbers": [],
       "type": "heading",
       "level": 2
     },
@@ -352,6 +371,7 @@
           },
           "marks": [],
           "placeholders": [],
+          "page_numbers": [],
           "level": 0,
           "ordered": true
         },
@@ -367,6 +387,7 @@
           },
           "marks": [],
           "placeholders": [],
+          "page_numbers": [],
           "level": 0,
           "ordered": true
         },
@@ -382,6 +403,7 @@
           },
           "marks": [],
           "placeholders": [],
+          "page_numbers": [],
           "level": 1,
           "ordered": false
         },
@@ -397,6 +419,7 @@
           },
           "marks": [],
           "placeholders": [],
+          "page_numbers": [],
           "level": 1,
           "ordered": false
         }
@@ -414,6 +437,7 @@
       },
       "marks": [],
       "placeholders": [],
+      "page_numbers": [],
       "type": "paragraph"
     },
     {
@@ -433,6 +457,7 @@
           },
           "marks": [],
           "placeholders": [],
+          "page_numbers": [],
           "level": 0,
           "ordered": true
         }
@@ -450,6 +475,7 @@
       },
       "marks": [],
       "placeholders": [],
+      "page_numbers": [],
       "type": "paragraph"
     }
   ],
@@ -466,6 +492,33 @@
       },
       "marks": [],
       "placeholders": [],
+      "page_numbers": [],
+      "type": "paragraph"
+    },
+    {
+      "id": "b16",
+      "text": "Page 1 of 1",
+      "style": {
+        "align": null,
+        "font_size_pt": null,
+        "color": null,
+        "space_before_pt": null,
+        "space_after_pt": null
+      },
+      "marks": [],
+      "placeholders": [],
+      "page_numbers": [
+        {
+          "start": 5,
+          "end": 6,
+          "kind": "current"
+        },
+        {
+          "start": 10,
+          "end": 11,
+          "kind": "total"
+        }
+      ],
       "type": "paragraph"
     }
   ],

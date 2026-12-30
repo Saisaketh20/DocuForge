@@ -32,6 +32,7 @@ MAX_TABLE_POSITIONS = 100_000  # rows x columns
 
 Align = Literal["left", "center", "right", "justify"]
 MarkKind = Literal["bold", "italic", "underline"]
+PageNumberKind = Literal["current", "total"]
 
 
 class IRModel(BaseModel):
@@ -69,6 +70,15 @@ class Placeholder(Span):
     field: FieldName
 
 
+class PageNumber(Span):
+    """Text that every page shows differently, such as the 1 and the 3 in "Page 1 of 3".
+
+    The text keeps the number from the original file. A renderer puts the real one there.
+    """
+
+    kind: PageNumberKind
+
+
 class Style(IRModel):
     """Block styling. A short allowed list, never free-form CSS. None means not specified."""
 
@@ -87,10 +97,11 @@ class TextBlock(IRModel):
     style: Style = Style()
     marks: tuple[Mark, ...] = ()
     placeholders: tuple[Placeholder, ...] = ()
+    page_numbers: tuple[PageNumber, ...] = ()
 
     @model_validator(mode="after")
     def _check_spans_inside_text(self) -> Self:
-        for span in (*self.marks, *self.placeholders):
+        for span in (*self.marks, *self.placeholders, *self.page_numbers):
             if span.end > len(self.text):
                 raise ValueError(
                     f"span {span.start}-{span.end} is outside the text (length {len(self.text)})"
@@ -98,12 +109,13 @@ class TextBlock(IRModel):
         return self
 
     @model_validator(mode="after")
-    def _check_placeholders_do_not_overlap(self) -> Self:
-        ordered = sorted(self.placeholders, key=lambda placeholder: placeholder.start)
+    def _check_replaced_text_does_not_overlap(self) -> Self:
+        """Two things cannot replace the same characters. Marks replace nothing."""
+        ordered = sorted((*self.placeholders, *self.page_numbers), key=lambda span: span.start)
         for left, right in pairwise(ordered):
             if right.start < left.end:
                 raise ValueError(
-                    f"placeholders {left.start}-{left.end} and {right.start}-{right.end} overlap"
+                    f"spans {left.start}-{left.end} and {right.start}-{right.end} overlap"
                 )
         return self
 

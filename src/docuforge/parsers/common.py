@@ -14,6 +14,8 @@ from docuforge.core.ir import (
     ListItem,
     Mark,
     MarkKind,
+    PageNumber,
+    PageNumberKind,
     Style,
     Table,
     TableCell,
@@ -29,10 +31,11 @@ IMAGE_SIGNATURES = {b"\x89PNG\r\n\x1a\n": "png", b"\xff\xd8\xff": "jpg", b"GIF8"
 
 @dataclass
 class TextBuilder:
-    """Collects the text of one block, piece by piece, together with its marks."""
+    """Collects the text of one block, piece by piece, together with its spans."""
 
     text: str = ""
     marks: list[Mark] = field(default_factory=list)
+    page_numbers: list[PageNumber] = field(default_factory=list)
     images_before: list[Image] = field(default_factory=list)
     images_after: list[Image] = field(default_factory=list)
     _font_sizes: set[float | None] = field(default_factory=set)
@@ -53,6 +56,10 @@ class TextBuilder:
         if not text.isspace():
             self._font_sizes.add(font_size_pt)
             self._colors.add(color)
+
+    def add_page_number(self, start: int, kind: PageNumberKind) -> None:
+        """Everything from `start` to the end of the text so far is a page number."""
+        self.page_numbers.append(PageNumber(start=start, end=len(self.text), kind=kind))
 
     def add_image(self, image: Image) -> None:
         """An image is a block of its own. It goes beside the text and never splits it."""
@@ -109,20 +116,32 @@ def join_text(parts: Iterable[TextBlock], block_id: str) -> TextBlock:
     """Several blocks as one text, with a line break between them. Empty ones are left out."""
     text = ""
     marks: list[Mark] = []
+    page_numbers: list[PageNumber] = []
     styles: list[Style] = []
     for part in parts:
         if not part.text.strip():
             continue
         text += "\n" if text else ""
+        offset = len(text)
         marks += [
-            Mark(start=len(text) + mark.start, end=len(text) + mark.end, kind=mark.kind)
+            Mark(start=offset + mark.start, end=offset + mark.end, kind=mark.kind)
             for mark in part.marks
+        ]
+        page_numbers += [
+            PageNumber(start=offset + number.start, end=offset + number.end, kind=number.kind)
+            for number in part.page_numbers
         ]
         text += part.text
         styles.append(part.style)
     same_style = bool(styles) and all(style == styles[0] for style in styles)
     style = styles[0] if same_style else Style()
-    return TextBlock(id=block_id, text=text, marks=tuple(marks), style=style)
+    return TextBlock(
+        id=block_id,
+        text=text,
+        marks=tuple(marks),
+        page_numbers=tuple(page_numbers),
+        style=style,
+    )
 
 
 def to_cell(blocks: Sequence[Block], cell_id: str, warnings: Counter[WarningCode]) -> TableCell:
