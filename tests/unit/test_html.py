@@ -146,6 +146,12 @@ def test_encoding_is_detected() -> None:
         assert block.text == "José – €5"
 
 
+def test_mark_over_a_line_break_stays_one_mark() -> None:
+    (block,) = normalize(parse("<p><b>Asha Rao<br>Pune</b></p>").document).body
+
+    assert marked_text(block) == [("bold", "Asha Rao\nPune")]
+
+
 # Hidden, unsupported and hostile content
 
 

@@ -135,7 +135,7 @@ class HtmlReader:
         if name in UNSUPPORTED:
             self.warnings[UNSUPPORTED[name]] += 1
         elif name == "br":
-            self._text.add("\n")
+            self._text.add("\n", sorted(fmt.kinds))  # bold text over two lines is one mark
         elif name == "img":
             self._read_image(tag, css)
         elif name == "table":

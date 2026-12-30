@@ -1,0 +1,141 @@
+{# The only HTML template in the project. Every value is escaped, because autoescape is on. #}
+{# Never add the "safe" filter here. #}
+
+{% macro style_attribute(style) %}
+{% set css = to_css(style) %}
+{% if css %} style="{{ css }}"{% endif %}
+{% endmacro %}
+
+{% macro text(part) %}
+{% for piece in split_text(part) %}
+{% if piece.page_number %}<span class="page-{{ piece.page_number }}">{% endif %}
+{% if "bold" in piece.kinds %}<strong>{% endif %}
+{% if "italic" in piece.kinds %}<em>{% endif %}
+{% if "underline" in piece.kinds %}<u>{% endif %}
+{% for line in piece.text.split("\n") %}
+{% if not loop.first %}<br>{% endif %}
+{{- line -}}
+{% endfor %}
+{% if "underline" in piece.kinds %}</u>{% endif %}
+{% if "italic" in piece.kinds %}</em>{% endif %}
+{% if "bold" in piece.kinds %}</strong>{% endif %}
+{% if piece.page_number %}</span>{% endif %}
+{% endfor %}
+{% endmacro %}
+
+{% macro list(node) %}
+{% set tag = "ol" if node.ordered else "ul" %}
+<{{ tag }}
+{%- if node.start != 1 %} start="{{ node.start }}"{% endif %}
+{% if node.indent_pt %} style="margin-left: {{ node.indent_pt }}pt"{% endif %}>
+{% for entry in node.items %}
+{# Everything inside an <li> inherits its style, so a sub-list must not be in a styled one. #}
+{% if entry.lists and to_css(entry.item.style) %}
+<li><div{{ style_attribute(entry.item.style) }}>{{ text(entry.item) }}</div>
+{% else %}
+<li{{ style_attribute(entry.item.style) }}>{{ text(entry.item) }}
+{% endif %}
+{% for inner in entry.lists %}
+{{ list(inner) -}}
+{% endfor %}
+</li>
+{% endfor %}
+</{{ tag }}>
+{% endmacro %}
+
+{% macro row(cells, is_header) %}
+<tr>
+{% for cell in cells %}
+<{{ "th" if is_header else "td" }}
+{%- if cell.colspan > 1 %} colspan="{{ cell.colspan }}"{% endif %}
+{% if cell.rowspan > 1 %} rowspan="{{ cell.rowspan }}"{% endif %}
+{% set css = to_css(cell.style) %}
+{% if is_header %} style="font-weight: normal{{ "; " ~ css if css else "" }}"
+{%- elif css %} style="{{ css }}"
+{%- endif %}>{{ text(cell) }}</{{ "th" if is_header else "td" }}>
+{% endfor %}
+</tr>
+{% endmacro %}
+
+{% macro table(block) %}
+{% set split = has_separate_header(block) %}
+<table>
+{% if split %}
+<thead>
+{% for cells in block.rows[:block.header_rows] %}
+{{ row(cells, true) -}}
+{% endfor %}
+</thead>
+{% endif %}
+<tbody>
+{% for cells in block.rows[block.header_rows if split else 0:] %}
+{{ row(cells, not split and loop.index <= block.header_rows) -}}
+{% endfor %}
+</tbody>
+</table>
+{% endmacro %}
+
+{% macro blocks(section) %}
+{% for block in section %}
+{% if block.type == "heading" %}
+<h{{ block.level }}{{ style_attribute(block.style) }}>{{ text(block) }}</h{{ block.level }}>
+{% elif block.type == "paragraph" %}
+<p{{ style_attribute(block.style) }}>{{ text(block) }}</p>
+{% elif block.type == "list" %}
+{% for node in nest_list(block) %}
+{{ list(node) -}}
+{% endfor %}
+{% elif block.type == "table" %}
+{{ table(block) -}}
+{% elif block.type == "image" %}
+<div><img src="{{ image_urls[block.key] }}" alt="{{ block.alt }}"
+{%- if block.width_pt %} style="width: {{ to_length(block.width_pt) }}"{% endif %}></div>
+{% elif block.type == "page_break" %}
+<div class="page-break" style="break-after: page"></div>
+{% endif %}
+{% endfor %}
+{% endmacro %}
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+{# A second barrier: even if escaping failed, the browser would run and load nothing. #}
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<style>
+body { max-width: 170mm; margin: 15mm auto; padding: 0 5mm; color: #000; background: #fff;
+  font-family: Calibri, Carlito, Arial, "Noto Sans", sans-serif; font-size: 11pt; line-height: 1.35;
+  overflow-wrap: break-word; }
+h1, h2, h3, h4, h5, h6 { margin: 14pt 0 6pt; line-height: 1.2; break-after: avoid; }
+h1 { font-size: 18pt; } h2 { font-size: 14pt; } h3 { font-size: 12pt; }
+h4, h5, h6 { font-size: 11pt; }
+p { margin: 0 0 8pt; }
+ul, ol { margin: 0 0 8pt; padding-left: 24pt; }
+li > ul, li > ol { margin-bottom: 0; }
+table { border-collapse: collapse; margin: 0 0 10pt; width: 100%; }
+th, td { border: 0.5pt solid #888; padding: 3pt 6pt; text-align: left; vertical-align: top; }
+tr { break-inside: avoid; }
+img { max-width: 100%; height: auto; }
+header { margin-bottom: 14pt; } footer { margin-top: 14pt; }
+.page-break { border-top: 1px dashed #888; margin: 12pt 0; }
+@media print { body { margin: 0; padding: 0; max-width: none; } .page-break { border: 0; margin: 0; } }
+</style>
+</head>
+<body>
+{% if document.header %}
+<header>
+{{ blocks(document.header) -}}
+</header>
+{% endif %}
+<main>
+{{ blocks(document.body) -}}
+</main>
+{% if document.footer %}
+<footer>
+{{ blocks(document.footer) -}}
+</footer>
+{% endif %}
+</body>
+</html>

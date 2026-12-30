@@ -6,9 +6,16 @@ import pytest
 
 from docuforge.core.ir import Document, ListBlock, PageNumber, Table, text_parts
 from docuforge.parsers.base import ParseResult, WarningCode
+from docuforge.renderers.html import HtmlRenderer
 from docuforge.services.conversion import read_document
 
 FIXTURES = Path(__file__).parent.parent / "fixtures"
+GOLDEN = Path(__file__).parent.parent.parent / "evals" / "golden"
+SAMPLES = [
+    FIXTURES / "offer_letter.docx",
+    FIXTURES / "invoice.html",
+    *sorted(GOLDEN.glob("*.docx")),
+]
 
 
 def read(sample: str) -> ParseResult:
@@ -28,6 +35,15 @@ def test_sample_gives_the_stored_ir(sample: str) -> None:
     # Compared as text, so that a failure shows the lines that changed.
     assert document.model_dump_json(indent=2) + "\n" == stored
     assert Document.model_validate_json(stored) == document
+
+
+@pytest.mark.parametrize("path", SAMPLES, ids=lambda path: path.name)
+def test_no_text_is_lost_in_html(path: Path) -> None:
+    original = read_document(path.read_bytes())
+
+    page = HtmlRenderer().render(original.document, original.images)
+
+    assert all_texts(read_document(page).document) == all_texts(original.document)
 
 
 # A stored result could be wrong from the start, so the important facts are checked by hand.

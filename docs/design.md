@@ -209,6 +209,18 @@ The HTML parser follows these rules:
 
 Limits for both formats: 100 columns and 100,000 cells per table. HTML also has limits of 50,000 tags and 100 nested levels. Strikethrough, superscript and subscript become plain text and are reported.
 
+### What a renderer does
+
+Every renderer takes a normalized document and the image bytes, and returns the bytes of a file. The HTML renderer follows these rules:
+
+- The page is complete in one file. Images are written into it as `data:` URLs, and it loads nothing.
+- All text is escaped by Jinja2. A content security policy in the page also blocks scripts and network access, as a second barrier.
+- Styles come only from the IR and are written on each element, so our own HTML parser can read a page back.
+- A missing image is an error. Content is never left out without telling the user.
+- On screen, the header and footer appear once and page numbers keep their original text, because a web page has no pages.
+
+The main test reads each rendered file back with our parser and expects the same IR.
+
 ### Normalization
 
 The normalizer runs once, between parsing and field detection. After it, only a user's own edit may change the text, so all fidelity checks compare against normalized text.
@@ -338,7 +350,7 @@ docuforge/
       validate.py         meaning and fidelity checks
       fill.py             data + template -> filled IR
     parsers/              base.py, common.py, detect.py, docx/, html/, pdf.py
-    renderers/            base.py, html.py, pdf.py, docx.py, page.html.j2
+    renderers/            base.py, common.py, html.py, pdf.py, docx.py, page.html.j2
     llm/
       base.py             LLMProvider interface
       ollama.py, openai.py, factory.py
